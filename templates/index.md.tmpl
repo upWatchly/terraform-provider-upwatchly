@@ -1,0 +1,48 @@
+---
+page_title: "Upwatchly Provider"
+description: |-
+  Manage Upwatchly monitors, healthchecks, domains, servers and alert recipients.
+---
+
+# Upwatchly Provider
+
+Manage [Upwatchly](https://upwatchly.com) monitors, healthchecks, domains, servers and alert recipients.
+
+{{ tffile "examples/provider/provider.tf" }}
+
+## API key
+
+The provider needs a paid Upwatchly plan. Create a key on the API keys page and choose **Public API**. MCP keys do not work.
+
+| Permission | Needed for |
+|---|---|
+| `resources.read`, `recipients.read` | Every plan and apply |
+| `resources.write`, `resources.delete` | Creating, changing and deleting resources |
+| `resources.operate` | `paused` |
+| `recipients.write`, `recipients.delete` | Alert recipients |
+| `secrets.read` | `ping_url` of a healthcheck and `agent_token` of a server |
+| `secrets.write` | Request headers, a request body, URLs with a login or a query string |
+| `pages.publish` | Deleting a resource shown on a published status page |
+
+A key for one workspace needs no other settings. With a key for the entire organization, set `workspace_id`. To manage several workspaces, use one provider alias for each.
+
+## Secrets in the state
+
+Terraform stores `ping_url`, `agent_token`, `destination`, headers and request bodies in its state as plain text. Keep the state in an encrypted backend with limited access.
+
+## Changes made in Upwatchly
+
+A plan shows changes made in the app and an apply reverts them, with these exceptions:
+
+- Settings missing from the configuration are left alone. This covers `paused`, `alert_recipient_ids`, `interval_seconds` and everything in `notification`.
+- The API returns only the names of request headers and tells whether a body exists. The provider notices added and removed headers, but not a changed value.
+
+## Import
+
+Copy the ID from the address of the resource page. Imported secrets are unknown, so the first plan after an import may show a change for `destination`, `headers` or `body`. Applying it saves the values from your configuration.
+
+## Limits
+
+A key can make 60 changes per minute. The provider waits when it reaches the limit, so a first apply with hundreds of resources takes several minutes.
+
+{{ .SchemaMarkdown | trimspace }}

@@ -1,0 +1,8 @@
+/dist/
+/terraform-provider-upwatchly
+.terraform/
+.terraform.lock.hcl
+*.tfstate*
+*.tfvars
+crash.log
+.DS_Store
