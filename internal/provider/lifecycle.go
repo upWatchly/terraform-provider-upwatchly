@@ -79,7 +79,8 @@ func (b *base) secret(ctx context.Context, operation string, id types.String, na
 	if !b.operations[operation] {
 		if warn {
 			diags.AddWarning("No permission to read a secret",
-				"The value stays empty because the API key has no secrets.read permission or "+operation+" operation.")
+				"The value stays empty because the API key may not use "+operation+". "+
+					"Edit the key and allow \"View ping URLs\" for healthchecks or \"View agent tokens\" for servers.")
 		}
 		return types.StringNull()
 	}

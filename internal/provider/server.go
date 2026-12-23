@@ -75,7 +75,7 @@ func (r *serverResource) Schema(_ context.Context, _ resource.SchemaRequest, res
 			"paused":              pausedAttribute(),
 			"agent_token": schema.StringAttribute{
 				Computed: true, Sensitive: true,
-				MarkdownDescription: "Token for the metrics agent. Needs the `secrets.read` permission, otherwise it is empty.",
+				MarkdownDescription: "Token for the metrics agent. Needs the permission **View agent tokens**, otherwise it is empty.",
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 		},

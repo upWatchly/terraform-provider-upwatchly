@@ -205,7 +205,7 @@ func addError(diags *diag.Diagnostics, summary string, err error) {
 			hint = "The key is wrong, expired or revoked, or it is an MCP key. Use a Public API key."
 		case http.StatusForbidden:
 			hint = "Either the key lacks a permission, or the plan does not allow this value, such as a short interval or another region. " +
-				"Request headers, a body and URLs with a query string need secrets.write."
+				"Request headers, a body and URLs with a query string need the permission \"Set headers, tokens and private URLs\"."
 		case http.StatusNotFound:
 			hint = "The resource or something it refers to does not exist in this workspace. Run terraform plan to refresh the state."
 		case http.StatusConflict:

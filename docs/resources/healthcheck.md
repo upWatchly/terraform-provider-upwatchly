@@ -45,7 +45,7 @@ output "backup_ping_url" {
 ### Read-Only
 
 - `id` (String) UUID of the resource.
-- `ping_url` (String, Sensitive) Private URL that the job must call. Needs the `secrets.read` permission, otherwise it is empty.
+- `ping_url` (String, Sensitive) Private URL that the job must call. Needs the permission **View ping URLs**, otherwise it is empty.
 
 ## Import
 

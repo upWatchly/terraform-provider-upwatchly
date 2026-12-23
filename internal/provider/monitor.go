@@ -150,7 +150,7 @@ func (r *monitorResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 			"name": nameAttribute(),
 			"url": schema.StringAttribute{
 				Required:            true,
-				MarkdownDescription: "Full URL for `http`. Hostname or IP address for `tcp` and `ping`. A URL with a login or a query string needs `secrets.write`; pass it through a sensitive variable.",
+				MarkdownDescription: "Full URL for `http`. Hostname or IP address for `tcp` and `ping`. A URL with a login or a query string needs the permission **Set headers, tokens and private URLs**; pass it through a sensitive variable.",
 				Validators:          []validator.String{stringvalidator.LengthBetween(1, 2048), trimmed},
 			},
 			"regions": schema.SetAttribute{
@@ -179,12 +179,12 @@ func (r *monitorResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 					"disable_keep_alives": flag("Open a new connection for each request.", false),
 					"headers": schema.MapAttribute{
 						ElementType: types.StringType, Optional: true, Sensitive: true,
-						MarkdownDescription: "Request headers. Needs `secrets.write`. The API returns only their names, so a value changed in Upwatchly is not noticed.",
+						MarkdownDescription: "Request headers. Needs the permission **Set headers, tokens and private URLs**. The API returns only their names, so a value changed in Upwatchly is not noticed.",
 						Validators:          []validator.Map{mapvalidator.SizeBetween(1, 50)},
 					},
 					"body": schema.StringAttribute{
 						Optional: true, Sensitive: true, Validators: []validator.String{stringvalidator.LengthBetween(1, 50000)},
-						MarkdownDescription: "Request body. Needs `secrets.write`. The API does not return it, so a change made in Upwatchly is not noticed.",
+						MarkdownDescription: "Request body. Needs the permission **Set headers, tokens and private URLs**. The API does not return it, so a change made in Upwatchly is not noticed.",
 					},
 					"expected_status_from": number("Lowest successful status code.", 200, status),
 					"expected_status_to":   number("Highest successful status code.", 299, status),

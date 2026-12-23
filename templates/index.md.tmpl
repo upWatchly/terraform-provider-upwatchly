@@ -14,15 +14,19 @@ Manage [Upwatchly](https://upwatchly.com) monitors, healthchecks, domains, serve
 
 The provider needs a paid Upwatchly plan. Create a key on the API keys page and choose **Public API**. MCP keys do not work.
 
-| Permission | Needed for |
-|---|---|
-| `resources.read`, `recipients.read` | Every plan and apply |
-| `resources.write`, `resources.delete` | Creating, changing and deleting resources |
-| `resources.operate` | `paused` |
-| `recipients.write`, `recipients.delete` | Alert recipients |
-| `secrets.read` | `ping_url` of a healthcheck and `agent_token` of a server |
-| `secrets.write` | Request headers, a request body, URLs with a login or a query string |
-| `pages.publish` | Deleting a resource shown on a published status page |
+| Section | Permission | Needed for |
+|---|---|---|
+| Monitors, Healthchecks, Servers, Domains | View settings | Every plan and apply |
+| Monitors, Healthchecks, Servers, Domains | Create and edit | Creating and changing resources |
+| Monitors, Healthchecks, Servers, Domains | Delete | Deleting resources |
+| Monitors, Healthchecks, Servers, Domains | Pause and resume | `paused` |
+| Monitors | Set headers, tokens and private URLs | Request headers, a request body, URLs with a login or a query string |
+| Healthchecks | View ping URLs | `ping_url` |
+| Servers | View agent tokens | `agent_token` |
+| Alert recipients | Create and edit, Delete | Alert recipients |
+| Status pages | Publish pages and incidents | Deleting a resource shown on a published status page |
+
+Select only the sections you manage with Terraform. **Create and edit** turns on **View** and **View settings** by itself. A key that only runs `terraform plan` needs just **View settings**, and **View** under **Alert recipients** if you manage them.
 
 A key for one workspace needs no other settings. With a key for the entire organization, set `workspace_id`. To manage several workspaces, use one provider alias for each.
 

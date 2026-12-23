@@ -64,7 +64,7 @@ func (r *healthcheckResource) Schema(_ context.Context, _ resource.SchemaRequest
 			"paused":              pausedAttribute(),
 			"ping_url": schema.StringAttribute{
 				Computed: true, Sensitive: true,
-				MarkdownDescription: "Private URL that the job must call. Needs the `secrets.read` permission, otherwise it is empty.",
+				MarkdownDescription: "Private URL that the job must call. Needs the permission **View ping URLs**, otherwise it is empty.",
 				PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 		},

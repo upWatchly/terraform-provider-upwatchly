@@ -47,7 +47,7 @@ output "web_agent_token" {
 
 ### Read-Only
 
-- `agent_token` (String, Sensitive) Token for the metrics agent. Needs the `secrets.read` permission, otherwise it is empty.
+- `agent_token` (String, Sensitive) Token for the metrics agent. Needs the permission **View agent tokens**, otherwise it is empty.
 - `id` (String) UUID of the resource.
 
 ## Import

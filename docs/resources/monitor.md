@@ -53,7 +53,7 @@ resource "upwatchly_monitor" "gateway" {
 
 - `name` (String) Name shown in Upwatchly.
 - `regions` (Set of String) Where checks run: `EU`, `NA`, `RU`, `AS`, `SA`, `OC`, `AF`. Your plan limits their number.
-- `url` (String) Full URL for `http`. Hostname or IP address for `tcp` and `ping`. A URL with a login or a query string needs `secrets.write`; pass it through a sensitive variable.
+- `url` (String) Full URL for `http`. Hostname or IP address for `tcp` and `ping`. A URL with a login or a query string needs the permission **Set headers, tokens and private URLs**; pass it through a sensitive variable.
 
 ### Optional
 
@@ -78,12 +78,12 @@ Optional:
 
 - `assertions` (Attributes List) Extra conditions for a successful check. (see [below for nested schema](#nestedatt--http--assertions))
 - `assertions_logic` (String) `and` when all assertions must pass, `or` when one is enough. `and` by default.
-- `body` (String, Sensitive) Request body. Needs `secrets.write`. The API does not return it, so a change made in Upwatchly is not noticed.
+- `body` (String, Sensitive) Request body. Needs the permission **Set headers, tokens and private URLs**. The API does not return it, so a change made in Upwatchly is not noticed.
 - `disable_keep_alives` (Boolean) Open a new connection for each request. `false` by default.
 - `expected_status_from` (Number) Lowest successful status code. `200` by default.
 - `expected_status_to` (Number) Highest successful status code. `299` by default.
 - `follow_redirects` (Boolean) Follow redirects. `true` by default.
-- `headers` (Map of String, Sensitive) Request headers. Needs `secrets.write`. The API returns only their names, so a value changed in Upwatchly is not noticed.
+- `headers` (Map of String, Sensitive) Request headers. Needs the permission **Set headers, tokens and private URLs**. The API returns only their names, so a value changed in Upwatchly is not noticed.
 - `max_redirects` (Number) How many redirects to follow. `5` by default.
 - `method` (String) Request method. `GET` by default.
 
