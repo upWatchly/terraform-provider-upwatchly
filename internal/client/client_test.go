@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -21,8 +22,12 @@ type step struct {
 func script(t *testing.T, steps ...step) (*Client, *[]*http.Request, *[]time.Duration) {
 	t.Helper()
 	var requests []*http.Request
+	// After a dropped answer the next request can start before the handler has returned.
+	var mu sync.Mutex
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = io.Copy(io.Discard, r.Body)
+		mu.Lock()
+		defer mu.Unlock()
 		if len(requests) >= len(steps) {
 			t.Errorf("unexpected request %s %s", r.Method, r.URL)
 			w.WriteHeader(http.StatusTeapot)
