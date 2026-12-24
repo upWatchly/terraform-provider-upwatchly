@@ -209,7 +209,8 @@ func addError(diags *diag.Diagnostics, summary string, err error) {
 		case http.StatusNotFound:
 			hint = "The resource or something it refers to does not exist in this workspace. Run terraform plan to refresh the state."
 		case http.StatusConflict:
-			hint = "The usual reasons are a plan limit on the number of resources, a domain that already exists in the organization (import it), " +
+			hint = "The usual reasons are a region where Upwatchly has no servers now, a plan limit on the number of resources, " +
+				"a domain that already exists in the organization (import it), " +
 				"a domain that a monitor still uses, or a name shown on a published status page without its own display name."
 		case http.StatusPreconditionFailed:
 			hint = "Someone else keeps changing this resource. Try again."

@@ -52,7 +52,7 @@ resource "upwatchly_monitor" "gateway" {
 ### Required
 
 - `name` (String) Name shown in Upwatchly.
-- `regions` (Set of String) Where checks run: `EU`, `NA`, `RU`, `AS`, `SA`, `OC`, `AF`. Your plan limits their number.
+- `regions` (Set of String) Where checks run: `EU`, `NA`, `RU`, `AS`, `SA`, `OC`, `AF`. Your plan limits their number. A region without Upwatchly servers is refused. Checks run from `EU` now.
 - `url` (String) Full URL for `http`. Hostname or IP address for `tcp` and `ping`. A URL with a login or a query string needs the permission **Set headers, tokens and private URLs**; pass it through a sensitive variable.
 
 ### Optional

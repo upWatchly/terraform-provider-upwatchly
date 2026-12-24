@@ -51,20 +51,21 @@ func action(name string, kind plancheck.ResourceActionType) resource.ConfigPlanC
 	return resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(name, kind)}}
 }
 
-// Each step of a test also checks that the next plan is empty.
+// Each step of a test also checks that the next plan is empty. The acceptance test creates the same resources for real,
+// so the targets exist and the mail goes to a mailbox simulator.
 const everything = `
 resource "upwatchly_alert_recipient" "ops" {
   name        = "Operations %[1]s"
   channel     = "email"
-  destination = "ops-%[1]s@example.com"
+  destination = "success+ops-%[1]s@simulator.amazonses.com"
 }
 resource "upwatchly_domain" "main" {
-  domain_name         = "%[1]s.example.com"
+  domain_name         = "example.com"
   alert_recipient_ids = [upwatchly_alert_recipient.ops.id]
 }
 resource "upwatchly_monitor" "site" {
   name                = "Site %[1]s"
-  url                 = "https://%[1]s.example.com/health"
+  url                 = "https://example.com/health"
   regions             = ["EU"]
   interval_seconds    = 300
   linked_domain_id    = upwatchly_domain.main.id
@@ -83,9 +84,9 @@ resource "upwatchly_monitor" "site" {
 }
 resource "upwatchly_monitor" "database" {
   name    = "Database %[1]s"
-  url     = "db.example.com"
+  url     = "example.com"
   regions = ["EU"]
-  tcp     = { port = 5432 }
+  tcp     = { port = 80 }
 }
 resource "upwatchly_healthcheck" "backup" {
   name                 = "Backup %[1]s"
@@ -102,18 +103,18 @@ const changed = `
 resource "upwatchly_alert_recipient" "ops" {
   name        = "On-call %[1]s"
   channel     = "email"
-  destination = "oncall-%[1]s@example.com"
+  destination = "success+oncall-%[1]s@simulator.amazonses.com"
 }
 resource "upwatchly_domain" "main" {
-  domain_name = "%[1]s.example.com"
+  domain_name = "example.com"
   name        = "Main %[1]s"
   check_whois = false
   paused      = true
 }
 resource "upwatchly_monitor" "site" {
   name                = "Site %[1]s"
-  url                 = "https://%[1]s.example.com/?key=SECRET_QUERY"
-  regions             = ["EU", "NA"]
+  url                 = "https://example.com/?key=SECRET_QUERY"
+  regions             = ["EU"]
   interval_seconds    = 300
   paused              = true
   alert_recipient_ids = []
@@ -121,9 +122,9 @@ resource "upwatchly_monitor" "site" {
 }
 resource "upwatchly_monitor" "database" {
   name    = "Database %[1]s"
-  url     = "db.example.com"
+  url     = "example.com"
   regions = ["EU"]
-  tcp     = { port = 5433, tls = true }
+  tcp     = { port = 443, tls = true }
 }
 resource "upwatchly_healthcheck" "backup" {
   name                 = "Backup %[1]s"
@@ -148,7 +149,7 @@ func lifecycle(prefix, name string) []resource.TestStep {
 				attrs("upwatchly_monitor.site", "timeout_seconds", "30", "paused", "false", "http.max_redirects", "5",
 					"http.headers.X-Token", "SECRET_HEADER", "http.body", "SECRET_BODY", "http.assertions.0.value", "2000", "alert_recipient_ids.#", "1"),
 				attrs("upwatchly_monitor.database", "tcp.tls", "false"),
-				attrs("upwatchly_domain.main", "name", name+".example.com", "check_ssl", "true", "check_whois", "true"),
+				attrs("upwatchly_domain.main", "name", "example.com", "check_ssl", "true", "check_whois", "true"),
 				attrs("upwatchly_healthcheck.backup", "timezone", "UTC"),
 				attrs("upwatchly_server.web", "report_interval_seconds", "60", "cpu_threshold_percent", "90"),
 				resource.TestMatchResourceAttr("upwatchly_healthcheck.backup", "ping_url", regexp.MustCompile(`^https://.+/.+/ping$`)),
@@ -168,8 +169,8 @@ func lifecycle(prefix, name string) []resource.TestStep {
 				plancheck.ExpectResourceAction("upwatchly_healthcheck.backup", plancheck.ResourceActionUpdate),
 			}},
 			Check: resource.ComposeAggregateTestCheckFunc(
-				attrs("upwatchly_monitor.site", "paused", "true", "alert_recipient_ids.#", "0", "regions.#", "2",
-					"url", "https://"+name+".example.com/?key=SECRET_QUERY", "http.method", "GET"),
+				attrs("upwatchly_monitor.site", "paused", "true", "alert_recipient_ids.#", "0", "regions.#", "1",
+					"url", "https://example.com/?key=SECRET_QUERY", "http.method", "GET"),
 				resource.TestCheckNoResourceAttr("upwatchly_monitor.site", "http.headers.%"),
 				resource.TestCheckNoResourceAttr("upwatchly_monitor.site", "http.body"),
 				resource.TestCheckNoResourceAttr("upwatchly_monitor.site", "linked_domain_id"),

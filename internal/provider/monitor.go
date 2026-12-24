@@ -154,7 +154,7 @@ func (r *monitorResource) Schema(_ context.Context, _ resource.SchemaRequest, re
 				Validators:          []validator.String{stringvalidator.LengthBetween(1, 2048), trimmed},
 			},
 			"regions": schema.SetAttribute{
-				ElementType: types.StringType, Required: true, MarkdownDescription: "Where checks run: `EU`, `NA`, `RU`, `AS`, `SA`, `OC`, `AF`. Your plan limits their number.",
+				ElementType: types.StringType, Required: true, MarkdownDescription: "Where checks run: `EU`, `NA`, `RU`, `AS`, `SA`, `OC`, `AF`. Your plan limits their number. A region without Upwatchly servers is refused. Checks run from `EU` now.",
 				Validators: []validator.Set{setvalidator.SizeAtLeast(1), setvalidator.ValueStringsAre(stringvalidator.OneOf("EU", "NA", "RU", "AS", "SA", "OC", "AF"))},
 			},
 			"interval_seconds": schema.Int64Attribute{
