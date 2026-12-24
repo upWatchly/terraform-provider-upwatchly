@@ -99,7 +99,7 @@ func (p *upwatchlyProvider) Configure(ctx context.Context, req provider.Configur
 		}
 		workspace = access.Workspace.ID
 	}
-	data := &providerData{client: api, workspace: workspace, operations: map[string]bool{}}
+	data := &providerData{client: api, workspace: workspace, everyWorkspace: access.Workspace == nil, operations: map[string]bool{}}
 	for _, operation := range access.Operations {
 		data.operations[operation] = true
 	}

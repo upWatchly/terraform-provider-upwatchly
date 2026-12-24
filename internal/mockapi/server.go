@@ -296,6 +296,10 @@ func (s *Server) succeed(w http.ResponseWriter, r *http.Request, status int, id 
 
 func (s *Server) collection(w http.ResponseWriter, r *http.Request, family string, body object) {
 	if r.Method == http.MethodGet {
+		if s.Workspace != "" && r.URL.Query().Has("workspaceId") {
+			Fail(w, 400, "invalid_request")
+			return
+		}
 		// One item per page, so that clients have to follow the cursor.
 		var ids []string
 		for id, it := range s.items {

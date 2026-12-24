@@ -97,6 +97,12 @@ resource "upwatchly_server" "web" {
   name        = "web %[1]s"
   description = "Front"
 }
+data "upwatchly_alert_recipient" "ops" {
+  name = upwatchly_alert_recipient.ops.name
+}
+data "upwatchly_domain" "main" {
+  domain_name = upwatchly_domain.main.domain_name
+}
 `
 
 const changed = `
@@ -149,6 +155,8 @@ func lifecycle(prefix, name string) []resource.TestStep {
 				attrs("upwatchly_monitor.site", "timeout_seconds", "30", "paused", "false", "http.max_redirects", "5",
 					"http.headers.X-Token", "SECRET_HEADER", "http.body", "SECRET_BODY", "http.assertions.0.value", "2000", "alert_recipient_ids.#", "1"),
 				attrs("upwatchly_monitor.database", "tcp.tls", "false"),
+				resource.TestCheckResourceAttrPair("data.upwatchly_alert_recipient.ops", "id", "upwatchly_alert_recipient.ops", "id"),
+				resource.TestCheckResourceAttrPair("data.upwatchly_domain.main", "id", "upwatchly_domain.main", "id"),
 				attrs("upwatchly_domain.main", "name", "example.com", "check_ssl", "true", "check_whois", "true"),
 				attrs("upwatchly_healthcheck.backup", "timezone", "UTC"),
 				attrs("upwatchly_server.web", "report_interval_seconds", "60", "cpu_threshold_percent", "90"),

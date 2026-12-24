@@ -26,9 +26,11 @@ import (
 )
 
 type providerData struct {
-	client     *client.Client
-	workspace  string
-	operations map[string]bool
+	client    *client.Client
+	workspace string
+	// everyWorkspace is set for a key of the entire organization. The API refuses workspaceId from other keys.
+	everyWorkspace bool
+	operations     map[string]bool
 }
 
 // base holds what every resource needs.

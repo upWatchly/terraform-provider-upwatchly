@@ -47,7 +47,7 @@ func find[T any](ctx context.Context, d *dataBase, id types.String, query url.Va
 	if !d.permits(diags, "list_"+d.kind+"s") {
 		return found, false
 	}
-	if d.workspace != "" {
+	if d.everyWorkspace && d.workspace != "" {
 		query.Set("workspaceId", d.workspace)
 	}
 	query.Set("limit", "100")
